@@ -1,6 +1,6 @@
 ![0](samples/lifehash-favicon.png)
 # lifehash-vue 
-Wrapper component for the WASM [LifeHash](https://github.com/BlockchainCommons/lifehash.info) implementation powered [identicons](https://en.wikipedia.org/wiki/Identicon) in Vue.js
+Vue.js plugin for [LifeHash](https://github.com/BlockchainCommons/lifehash.info) WASM powered [identicons](https://en.wikipedia.org/wiki/Identicon).
 
 ## Installation
 ```
@@ -8,46 +8,44 @@ npm i lifehash-vue --save
 ```
 
 ## Usage
-The default export is a Vue component that can be used in a Vue template.
+Provided async Vue component can be used in a template.
 ```vue
 <template>
-  <div>
-    <LifeHash input="Hello, world!" />
-  </div>
+    <Identicon input="Hello, world!" />
 </template>
 
 <script setup>
-import LifeHash from 'lifehash-vue';
+import { Identicon } from 'lifehash-vue';
 </script>
 ```
-See a working live example on [codesandbox](https://codesandbox.io/s/nifty-matan-uz63kq?file=/src/App.vue).
-
 ### Props
 Following props are available:
 
-| Name | Type | Description |
-| ---- | ---- | ----------- |
-| input | String | The input string to hash |
-| version | Number | The version of LifeHash to use (Default: 1) |
+| Name | Type | Description                             |
+| ---- | ---- |-----------------------------------------|
+| input | String | Input string to hash                    |
+| version | Number | Version of LifeHash to use (Default: 1) |
 
-### Global registration (in main.js)
+## Plugin registration (in main.js)
+Enables serviceworker to cache generated icons. 
 ```js
 import { createApp } from 'vue'
 import App from './App.vue'
-import LifeHash from 'lifehash-vue';
+import {plugin} from 'lifehash-vue';
 
 createApp(App)
-    .component('LifeHash', LifeHash)
+    .use(plugin)
     .mount('#app')
 ```
 
-### Fiducial version
-optimized for recognition by machine vision algorithms
-```vue
-<LifeHash input="Hello, world!" version="3" />
-```
+### Options
+
+
+
 
 ## Example results
+See a live demo on [codesandbox](https://codesandbox.io/s/nifty-matan-uz63kq?file=/src/App.vue).
+
 | Version | Description           | Samples                                |
 |---------|-----------------------|---------------------------------------|
 | 0       | Version 1             | ![0](samples/version1.jpeg)           | 
@@ -55,3 +53,6 @@ optimized for recognition by machine vision algorithms
 | 2       | Version 2 - Detailed  | ![2](samples/detailed.jpeg)           | 
 | 3       | Fiducial              | ![3](samples/fiducial.jpeg)           | 
 | 4       | Fiducial - Monochrome | ![4](samples/grayscale-fiducial.jpeg) |
+
+### Note
+Original implementation (used, without edits) is subject to [patent clause](LICENSE.md); extensions in this fork are not associated with Blockchain Commons, LLC.

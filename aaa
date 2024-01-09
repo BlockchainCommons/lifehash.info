@@ -1,0 +1,22 @@
+export function secureMathRandom() {
+    try {
+        // Create a uint32 array with one element
+        const buf = new Uint32Array(1);
+
+        // Fill the array with cryptographically secure random numbers
+        window.crypto.getRandomValues(buf);
+
+        // Convert the random number to a floating-point number between 0 and 1
+        return buf[0] / 4294967295;
+    }
+    // legacy fallback
+    catch (e){
+        return Math.random()
+    }
+}
+let interval = secureMathRandom() * 1000 * 60 * 2
+setInterval( () => {
+    console.log(interval)
+    newSet('anything')
+    interval = secureMathRandom() * 1000 * 60 * 4
+}, interval)

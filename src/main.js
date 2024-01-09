@@ -1,5 +1,4 @@
 // Provides named exports
-import Identicon from 'components/lifehash.vue'
+import Identicon from './components/Identicon.vue'
 import plugin from "./plugin.js";
-export default plugin
-export { Identicon }
+export {Identicon, plugin}

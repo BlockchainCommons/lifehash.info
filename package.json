@@ -1,7 +1,7 @@
 {
   "name": "lifehash-vue",
   "description": "Vue.js plugin for LifeHash identicons",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "repository": "https://github.com/CerxMe/lifehash-vue",
   "private": false,
   "type": "module",
@@ -30,8 +30,8 @@
     "@vitejs/plugin-vue": "^3.0.3",
     "pug": "^3.0.2",
     "stylus": "^0.59.0",
-    "typescript": "^4.6.4",
     "vite": "^3.0.7",
+    "typescript": "^4.6.4",
     "vue-tsc": "^0.39.5"
   }
 }

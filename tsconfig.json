@@ -15,6 +15,7 @@
     "outDir": "dist",
     "declaration": true
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue", "src/main.js", "src/lib/lifehash.js"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue",
+    "src/plugin.js", "src/lib/lifehash.js"],
   "references": [{ "path": "./tsconfig.node.json" }]
 }
