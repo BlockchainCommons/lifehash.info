@@ -17,6 +17,7 @@ Provided async Vue component can be used in a template.
 <script setup>
 import { Identicon } from 'lifehash-vue';
 </script>
+
 ```
 ### Props
 Following props are available:
@@ -26,8 +27,10 @@ Following props are available:
 | input | String | Input string to hash                    |
 | version | Number | Version of LifeHash to use (Default: 1) |
 
-## Plugin registration (in main.js)
-Enables serviceworker to cache generated icons. 
+## Plugin registration
+Generation uses WASM and can take time on slower hardware. Generated images are cached in the browser's Cache Storage, in a cache named `lifehash-vue[v<version>]` and keyed by the SHA-256 hash of the input. A cache hit skips image generation. Cache misses are rendered and stored as image responses.
+
+When the service worker controls the page, the component loads cached images from `/generated-avatar/v<version>/<image-hash>`, which the worker responds to from Cache Storage. Until the worker controls the page, the component uses the generated data URL directly. Cache entries have no automatic expiration or LRU eviction; use `lifehashSW.clearCaches()` to clear them.
 ```js
 import { createApp } from 'vue'
 import App from './App.vue'
@@ -40,11 +43,17 @@ createApp(App)
 
 ### Options
 
+### Debugging the Service Worker cache
+When using the plugin, a service worker (`/worker.js`, sourced from `public/worker.js`) is registered automatically. You can use the following helpers from the browser console to debug caching issues:
 
+- lifehashSW.ping() — verify the SW is alive (responds with version).
+- lifehashSW.clearCaches() — clear all lifehash-vue caches.
+- lifehashSW.skipWaiting() — force the newly installed SW to become active.
+- lifehashSW.claim() — claim uncontrolled clients immediately.
 
+The plugin registration is silent except for browser network or service-worker errors.
 
 ## Example results
-See a live demo on [codesandbox](https://codesandbox.io/s/nifty-matan-uz63kq?file=/src/App.vue).
 
 | Version | Description           | Samples                                |
 |---------|-----------------------|---------------------------------------|

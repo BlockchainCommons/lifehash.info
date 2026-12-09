@@ -1,37 +1,45 @@
 {
   "name": "lifehash-vue",
-  "description": "Vue.js plugin for LifeHash identicons",
-  "version": "0.2.0",
-  "repository": "https://github.com/CerxMe/lifehash-vue",
+  "description": "Vue plugin for LifeHash identicons",
+  "version": "0.3.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CerxMe/lifehash-vue.git"
+  },
+  "license": "SEE LICENSE IN LICENSE.md",
   "private": false,
   "type": "module",
   "main": "./dist/lifehash-vue.umd.cjs",
   "module": "./dist/lifehash-vue.js",
-  "typings": "./dist/lifehash.vue.d.ts",
+  "types": "./dist/export.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/export.d.ts",
       "import": "./dist/lifehash-vue.js",
       "require": "./dist/lifehash-vue.umd.cjs"
     }
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md",
+    "LICENSE.md"
   ],
   "scripts": {
     "dev": "vite",
     "build": "vite build && vue-tsc --emitDeclarationOnly",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "prepack": "npm run build"
   },
-  "dependencies": {
+  "peerDependencies": {
     "vue": "^3.2.37"
   },
   "devDependencies": {
-    "@types/node": "^18.7.13",
-    "@vitejs/plugin-vue": "^3.0.3",
+    "@types/node": "^22.12.0",
+    "@vitejs/plugin-vue": "^6.1.1",
     "pug": "^3.0.2",
-    "stylus": "^0.59.0",
-    "vite": "^3.0.7",
-    "typescript": "^4.6.4",
-    "vue-tsc": "^0.39.5"
+    "typescript": "^5.9.3",
+    "vite": "^8.4.2",
+    "vue": "^3.5.25",
+    "vue-tsc": "^3.1.8"
   }
 }

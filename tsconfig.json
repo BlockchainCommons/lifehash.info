@@ -10,12 +10,18 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "esModuleInterop": true,
+    "allowJs": true,
     "lib": ["ESNext", "DOM"],
     "skipLibCheck": true,
     "outDir": "dist",
-    "declaration": true
+    "declaration": true,
+    "emitDeclarationOnly": true
   },
-  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue",
-    "src/plugin.js", "src/lib/lifehash.js"],
-  "references": [{ "path": "./tsconfig.node.json" }]
+  "include": [
+    "src/export.js",
+    "src/plugin.js",
+    "src/components/**/*.vue",
+    "src/lib/lifehash.d.ts",
+    "src/lib/lifehash.types.ts"
+  ]
 }
