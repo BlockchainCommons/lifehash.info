@@ -1,67 +1,119 @@
-![0](samples/lifehash-favicon.png)
-# lifehash-vue 
-Vue.js plugin for [LifeHash](https://github.com/BlockchainCommons/lifehash.info) WASM powered [identicons](https://en.wikipedia.org/wiki/Identicon).
+![LifeHash](samples/lifehash-favicon.png)
+# lifehash-vue
 
-## Installation
-```
+Vue 3 plugin for [LifeHash](https://github.com/BlockchainCommons/lifehash.info) WASM-powered [identicons](https://en.wikipedia.org/wiki/Identicon).
+
+## Overview
+
+`lifehash-vue` provides a simple way to integrate LifeHash identicons into Vue 3 applications. It uses a WebAssembly (WASM) implementation for fast generation and includes a Service Worker for efficient browser-side caching.
+
+### Features
+- **Vue 3 Component**: Easy-to-use `<Identicon />` component.
+- **WASM Powered**: High-performance image generation.
+- **Service Worker Caching**: Automatically caches generated images to improve performance on subsequent loads.
+- **Multiple Versions**: Supports various LifeHash versions (V1, V2, Fiducial, etc.).
+
+## Requirements
+
+- **Node.js**: >= 18.x (Recommended)
+- **npm**: Package manager used for dependencies and scripts.
+- **Vue.js**: ^3.2.37 (Peer dependency)
+
+## Setup and Installation
+
+### 1. Install via npm
+```bash
 npm i lifehash-vue --save
 ```
 
+### 2. Plugin Registration
+Register the plugin in your main entry file (e.g., `main.js` or `main.ts`). This registers the Service Worker and sets up global helpers.
+
+```javascript
+import { createApp } from 'vue'
+import App from './App.vue'
+import { plugin } from 'lifehash-vue';
+
+createApp(App)
+    .use(plugin, {
+        // Optional: path to your worker.js if not at root
+        // workerUrl: '/custom-path/worker.js' 
+    })
+    .mount('#app')
+```
+
+**Note:** For the Service Worker to function, you must ensure `worker.js` is accessible at the root of your public directory (or provide the correct `workerUrl`).
+
 ## Usage
-Provided async Vue component can be used in a template.
+
+Use the provided `Identicon` component in your templates.
+
 ```vue
 <template>
-    <Identicon input="Hello, world!" />
+    <Identicon input="Hello, world!" :version="1" />
 </template>
 
 <script setup>
 import { Identicon } from 'lifehash-vue';
 </script>
-
 ```
+
 ### Props
-Following props are available:
 
-| Name | Type | Description                             |
-| ---- | ---- |-----------------------------------------|
-| input | String | Input string to hash                    |
-| version | Number | Version of LifeHash to use (Default: 1) |
+| Name | Type | Default | Description |
+| ---- | ---- | ------- | ----------- |
+| `input` | `String` | (Required) | The input string to hash and generate an icon for. |
+| `version` | `Number` | `1` | Version of LifeHash to use. |
 
-## Plugin registration
-Generation uses WASM and can take time on slower hardware. Generated images are cached in the browser's Cache Storage, in a cache named `lifehash-vue[v<version>]` and keyed by the SHA-256 hash of the input. A cache hit skips image generation. Cache misses are rendered and stored as image responses.
+## Scripts
 
-When the service worker controls the page, the component loads cached images from `/generated-avatar/v<version>/<image-hash>`, which the worker responds to from Cache Storage. Until the worker controls the page, the component uses the generated data URL directly. Cache entries have no automatic expiration or LRU eviction; use `lifehashSW.clearCaches()` to clear them.
-```js
-import { createApp } from 'vue'
-import App from './App.vue'
-import {plugin} from 'lifehash-vue';
+The following scripts are available in `package.json`:
 
-createApp(App)
-    .use(plugin)
-    .mount('#app')
+- `npm run dev`: Starts the Vite development server.
+- `npm run build`: Builds the library for production (Vite build + `vue-tsc` for type declarations).
+- `npm run preview`: Previews the production build locally.
+- `npm run prepack`: Automatically runs `build` before the package is packed for publishing.
+- `build_wasm.sh`: (Shell script) Builds the underlying WASM module (requires `bc-lifehash` repo).
+
+## Project Structure
+
+```text
+.
+├── dist/               # Compiled library files (UMD, ESM, Types)
+├── public/             # Static assets
+│   └── worker.js       # Service Worker script
+├── src/                # Source code
+│   ├── components/     # Vue components (Identicon, render)
+│   ├── lib/            # LifeHash WASM wrappers and types
+│   ├── plugin.js       # Vue plugin installation logic
+│   └── export.js       # Main library entry point
+├── wasm/               # WebAssembly source and build tools
+├── samples/            # Example images for documentation
+├── build_wasm.sh       # Script to rebuild WASM module
+├── package.json        # Project configuration and dependencies
+└── tsconfig.json       # TypeScript configuration
 ```
 
-### Options
+## Environment Variables
 
-### Debugging the Service Worker cache
-When using the plugin, a service worker (`/worker.js`, sourced from `public/worker.js`) is registered automatically. You can use the following helpers from the browser console to debug caching issues:
+Currently, this project does not use any specific environment variables for its operation.
 
-- lifehashSW.ping() — verify the SW is alive (responds with version).
-- lifehashSW.clearCaches() — clear all lifehash-vue caches.
-- lifehashSW.skipWaiting() — force the newly installed SW to become active.
-- lifehashSW.claim() — claim uncontrolled clients immediately.
+## Tests
 
-The plugin registration is silent except for browser network or service-worker errors.
+- [ ] TODO: Implement automated unit and integration tests.
+- Currently, verification is done manually via the `dev` and `preview` scripts.
 
-## Example results
+## Caching and Debugging
 
-| Version | Description           | Samples                                |
-|---------|-----------------------|---------------------------------------|
-| 0       | Version 1             | ![0](samples/version1.jpeg)           | 
-| 1       | Version 2             | ![1](samples/version2.jpeg)           | 
-| 2       | Version 2 - Detailed  | ![2](samples/detailed.jpeg)           | 
-| 3       | Fiducial              | ![3](samples/fiducial.jpeg)           | 
-| 4       | Fiducial - Monochrome | ![4](samples/grayscale-fiducial.jpeg) |
+The plugin uses a Service Worker to cache generated images in the browser's Cache Storage (named `lifehash-vue[v<version>]`).
 
-### Note
-Original implementation (used, without edits) is subject to [patent clause](LICENSE.md); extensions in this fork are not associated with Blockchain Commons, LLC.
+You can use the following helpers from the browser console to debug caching issues:
+
+- `lifehashSW.ping()` — Verify the SW is alive.
+- `lifehashSW.clearCaches()` — Clear all `lifehash-vue` caches.
+- `lifehashSW.skipWaiting()` — Force a newly installed SW to become active.
+- `lifehashSW.claim()` — Claim uncontrolled clients immediately.
+
+## License
+
+Original implementation is subject to the [patent clause](LICENSE.md); extensions in this fork are not associated with Blockchain Commons, LLC. Refer to `LICENSE.md` for full details.
