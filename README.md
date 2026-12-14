@@ -27,7 +27,7 @@ npm i lifehash-vue --save
 ```
 
 ### 2. Plugin Registration
-Register the plugin in your main entry file (e.g., `main.js` or `main.ts`). This registers the Service Worker and sets up global helpers.
+Register the plugin in your main entry file (e.g., `main.ts` or `main.ts`). This registers the Service Worker and sets up global helpers.
 
 ```javascript
 import { createApp } from 'vue'

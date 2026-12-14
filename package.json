@@ -26,20 +26,16 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build && vue-tsc --emitDeclarationOnly",
-    "preview": "vite preview",
-    "prepack": "npm run build"
+    "build": "vite build"
   },
-  "peerDependencies": {
-    "vue": "^3.2.37"
+  "dependencies": {
+    "vite": "^8.4.3",
+    "vue": "^3.5.47"
   },
   "devDependencies": {
-    "@types/node": "^22.12.0",
     "@vitejs/plugin-vue": "^6.1.1",
-    "pug": "^3.0.2",
-    "typescript": "^5.9.3",
-    "vite": "^8.4.2",
-    "vue": "^3.5.25",
-    "vue-tsc": "^3.1.8"
+    "pug": "^3.0.4",
+    "stylus": "^0.64.0",
+    "typescript": "^7.0.2"
   }
 }
