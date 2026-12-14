@@ -27,7 +27,7 @@ npm i lifehash-vue --save
 ```
 
 ### 2. Plugin Registration
-Register the plugin in your main entry file (e.g., `main.ts` or `main.ts`). This registers the Service Worker and sets up global helpers.
+Register the plugin in your main entry file (e.g., `main.ts`). This registers the Service Worker and sets up global helpers.
 
 ```javascript
 import { createApp } from 'vue'
@@ -37,7 +37,7 @@ import { plugin } from 'lifehash-vue';
 createApp(App)
     .use(plugin, {
         // Optional: path to your worker.js if not at root
-        // workerUrl: '/custom-path/worker.js' 
+        // workerUrl: '/custom-path/worker.js'
     })
     .mount('#app')
 ```
@@ -70,10 +70,13 @@ import { Identicon } from 'lifehash-vue';
 The following scripts are available in `package.json`:
 
 - `npm run dev`: Starts the Vite development server.
-- `npm run build`: Builds the library for production (Vite build + `vue-tsc` for type declarations).
-- `npm run preview`: Previews the production build locally.
+- `npm run build`: Builds the library for production.
+- `npm run build:preview`: Builds the preview demo for GitHub Pages.
+- `npm run preview`: Previews the demo build locally.
 - `npm run prepack`: Automatically runs `build` before the package is packed for publishing.
 - `build_wasm.sh`: (Shell script) Builds the underlying WASM module (requires `bc-lifehash` repo).
+
+The preview demo is deployed to GitHub Pages when changes are pushed to `master`.
 
 ## Project Structure
 

@@ -46,7 +46,7 @@ self.addEventListener('message', async (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
-  const match = url.pathname.match(/^\/generated-avatar\/v(\d+)\/([0-9a-f]+)$/);
+  const match = url.pathname.match(/\/generated-avatar\/v(\d+)\/([0-9a-f]+)$/);
   if (req.method !== 'GET' || url.origin !== self.location.origin || !match) {
     return;
   }

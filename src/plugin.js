@@ -9,7 +9,9 @@ export default {
     if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
 
     const workerUrl = options.workerUrl || '/worker.js'
-    navigator.serviceWorker.register(workerUrl).catch(() => {})
+    navigator.serviceWorker.register(workerUrl).catch((error) => {
+      console.error('Failed to register the LifeHash service worker', error)
+    })
 
     window.lifehashSW = {
       ping: () => sendMessage({ type: 'PING' }),

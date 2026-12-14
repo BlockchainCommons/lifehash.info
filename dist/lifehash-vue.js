@@ -661,22 +661,22 @@ var g = (function() {
 				y.value = " ";
 				return;
 			}
-			let e = v.dataToHex(v.sha256(l.input)), t = `/generated-avatar/v${l.version}/${e}`, n = `lifehash-vue[v${l.version}]`, r = typeof navigator < "u" && !!navigator.serviceWorker?.controller;
+			let e = v.dataToHex(v.sha256(l.input)), t = `/generated-avatar/v${l.version}/${e}`, n = new URL(t, window.location.origin).toString(), r = `lifehash-vue[v${l.version}]`, i = typeof navigator < "u" && !!navigator.serviceWorker?.controller;
 			if (typeof caches < "u") try {
-				let e = await (await caches.open(n)).match(t);
+				let e = await (await caches.open(r)).match(n);
 				if (e?.ok && e.headers.get("Content-Type")?.startsWith("image/")) {
-					y.value = r ? t : await b(await e.blob());
+					y.value = i ? n : await b(await e.blob());
 					return;
 				}
 			} catch {}
-			let i = v.makeFromUTF8(l.input, l.version, 6).src;
+			let a = v.makeFromUTF8(l.input, l.version, 6).src;
 			if (typeof caches < "u") try {
-				let e = await fetch(i);
+				let e = await fetch(a);
 				if (!e.ok) throw Error(`Failed to read generated image: ${e.status}`);
-				await (await caches.open(n)).put(t, e), y.value = r ? t : i;
+				await (await caches.open(r)).put(n, e), y.value = i ? n : a;
 				return;
 			} catch {}
-			y.value = i;
+			y.value = a;
 		}
 		return u(() => {
 			x();
@@ -716,7 +716,9 @@ function x(e) {
 var S = { install(e, t = {}) {
 	if (typeof window > "u" || !("serviceWorker" in navigator)) return;
 	let n = t.workerUrl || "/worker.js";
-	navigator.serviceWorker.register(n).catch(() => {}), window.lifehashSW = {
+	navigator.serviceWorker.register(n).catch((e) => {
+		console.error("Failed to register the LifeHash service worker", e);
+	}), window.lifehashSW = {
 		ping: () => x({ type: "PING" }),
 		clearCaches: () => x({ type: "CLEAR_CACHES" }),
 		skipWaiting: () => x({ type: "SKIP_WAITING" }),

@@ -11,31 +11,36 @@
   "type": "module",
   "main": "./dist/lifehash-vue.umd.cjs",
   "module": "./dist/lifehash-vue.js",
-  "types": "./dist/export.d.ts",
+  "types": "./types/export.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/export.d.ts",
+      "types": "./types/export.d.ts",
       "import": "./dist/lifehash-vue.js",
       "require": "./dist/lifehash-vue.umd.cjs"
     }
   },
   "files": [
     "dist",
+    "types",
     "README.md",
     "LICENSE.md"
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:preview": "vite build --config vite.preview.config.ts",
+    "preview": "vite preview --config vite.preview.config.ts",
+    "prepack": "npm run build"
   },
-  "dependencies": {
-    "vite": "^8.4.3",
-    "vue": "^3.5.47"
+  "peerDependencies": {
+    "vue": "^3.2.37"
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.1",
     "pug": "^3.0.4",
     "stylus": "^0.64.0",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vite": "^8.4.3",
+    "vue": "^3.5.47"
   }
 }

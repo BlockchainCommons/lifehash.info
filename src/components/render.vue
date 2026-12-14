@@ -39,7 +39,8 @@ async function computeAndCache(): Promise<void> {
   }
 
   const hash = module.dataToHex(module.sha256(props.input));
-  const imageUrl = `/generated-avatar/v${props.version}/${hash}`;
+  const imagePath = `${import.meta.env.BASE_URL}generated-avatar/v${props.version}/${hash}`;
+  const imageUrl = new URL(imagePath, window.location.origin).toString();
   const cacheName = `lifehash-vue[v${props.version}]`;
   const serviceWorkerControlled = typeof navigator !== "undefined"
     && Boolean(navigator.serviceWorker?.controller);
